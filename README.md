@@ -1,7 +1,7 @@
 # Radar de ofertas — DEV & TECH Ofertas
 
 Lê canais públicos de ofertas, filtra o nicho do canal, junta repetidas e posta
-no @devtechbr_ofertas pelo bot. Roda no GitHub Actions de 15 em 15 minutos, das 8h às 23h (repo privado: cabe nos 2.000 min/mês grátis).
+no @devtechbr_ofertas pelo bot. Roda no GitHub Actions de 15 em 15 minutos, das 7h às 23h (repo privado: cabe nos 2.000 min/mês grátis).
 
 ## Regras (config.json)
 - Até 2 posts por hora (`max_per_hour`), no máximo 1 normal por rodada.
