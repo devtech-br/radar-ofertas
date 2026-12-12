@@ -1,0 +1,155 @@
+{
+  "our_channel": "devtechbr_ofertas",
+  "post_hours": [
+    8,
+    23
+  ],
+  "max_per_hour": 2,
+  "lookback_minutes": 60,
+  "affiliate_enabled": false,
+  "skip_tags": [
+    "jogos"
+  ],
+  "stores": {
+    "mercadolivre.com.br": "Mercado Livre",
+    "mercadolibre.com": "Mercado Livre",
+    "amazon.com.br": "Amazon",
+    "kabum.com.br": "KaBuM!",
+    "terabyteshop.com.br": "Terabyte",
+    "pichau.com.br": "Pichau",
+    "magazineluiza.com.br": "Magalu",
+    "magalu.com": "Magalu",
+    "shopee.com.br": "Shopee",
+    "aliexpress.com": "AliExpress",
+    "casasbahia.com.br": "Casas Bahia",
+    "americanas.com.br": "Americanas"
+  },
+  "block": "youtube\\.com|youtu\\.be|v[ií]deo novo|purificador|sorteio|\\blive\\b|filtro refil|bebedouro|multiprocessador|processador de alimentos|liquidificador|batedeira|panela|cafeteira|sanduicheira|capacete|intercomunicador|motocicleta|\\bmoto\\b|motoqueiro|bauleto|guid[aã]o",
+  "categories": [
+    [
+      "jogos",
+      "\\s[-–]\\s*(ps5|ps4|xbox( series [xs])?|nintendo switch 2?|switch 2?)\\s*$|\\bjogo (para|pra) (ps5|ps4|xbox|switch)"
+    ],
+    [
+      "console",
+      "console|playstation|\\bps5\\b|xbox|nintendo|switch 2|rog ally|steam deck"
+    ],
+    [
+      "controle",
+      "controle|gamepad|joystick|volante|c[aâ]mbio logitech|driving force"
+    ],
+    [
+      "placadevideo",
+      "\\brtx ?\\d{4}|\\bgtx ?\\d{3,4}|\\brx ?\\d{4}|placa de v[ií]deo|\\bgpu\\b"
+    ],
+    [
+      "processador",
+      "\\bprocessador\\b|ryzen \\d|core ultra|core i\\d|intel core"
+    ],
+    [
+      "placamae",
+      "placa[- ]m[aã]e|motherboard"
+    ],
+    [
+      "memoriaram",
+      "mem[oó]ria ram|\\bddr[45]\\b"
+    ],
+    [
+      "ssd",
+      "\\bssd\\b|nvme"
+    ],
+    [
+      "armazenamento",
+      "hd externo|hd interno|pendrive|cart[aã]o de mem[oó]ria|micro ?sd"
+    ],
+    [
+      "fonte",
+      "\\bfonte\\b.*\\d+ ?w|\\bfonte (atx|modular|gamer)"
+    ],
+    [
+      "gabinete",
+      "gabinete"
+    ],
+    [
+      "cooler",
+      "water ?cooler|air ?cooler|\\bcooler\\b|\\bfans?\\b|ventoinha"
+    ],
+    [
+      "monitor",
+      "monitor"
+    ],
+    [
+      "teclado",
+      "teclado"
+    ],
+    [
+      "mouse",
+      "\\bmouse\\b|mousepad"
+    ],
+    [
+      "headset",
+      "headset|fone de ouvido|\\bfone\\b|earbuds|\\btws\\b"
+    ],
+    [
+      "microfone",
+      "microfone"
+    ],
+    [
+      "webcam",
+      "webcam"
+    ],
+    [
+      "cadeira",
+      "cadeira (gamer|de escrit[oó]rio|ergon[oô]mica)"
+    ],
+    [
+      "mesa",
+      "mesa (gamer|para escrit[oó]rio|de escrit[oó]rio|para computador|digitadora|regul[aá]vel)"
+    ],
+    [
+      "notebook",
+      "notebook|macbook|chromebook"
+    ],
+    [
+      "tablet",
+      "tablet|\\bipad\\b"
+    ],
+    [
+      "smarttv",
+      "smart tv|\\btv\\b"
+    ],
+    [
+      "roteador",
+      "roteador|wi-?fi 6|\\bmesh\\b"
+    ],
+    [
+      "casatech",
+      "alexa|echo dot|rob[oô] aspirador|l[aâ]mpada inteligente|tomada inteligente|air ?fryer|c[aâ]mera de seguran[cç]a"
+    ],
+    [
+      "cupom",
+      "cupom|cupons"
+    ]
+  ],
+  "priority": [
+    "placadevideo",
+    "processador",
+    "placamae",
+    "memoriaram",
+    "ssd",
+    "monitor",
+    "notebook",
+    "console",
+    "fonte",
+    "gabinete",
+    "cooler"
+  ],
+  "super_discount_pct": 45,
+  "super_offers": [
+    {
+      "name": "RTX 5060 Ti 16GB",
+      "match": "5060 ?ti.*16 ?gb|16 ?gb.*5060 ?ti",
+      "max_price": 6000
+    }
+  ]
+}

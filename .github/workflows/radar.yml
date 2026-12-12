@@ -1,0 +1,54 @@
+name: radar-ofertas
+
+on:
+  schedule:
+    # de 15 em 15 min, das 8h às 23h de Brasília (o cron do GitHub é em UTC).
+    # Repo privado no plano Free = 2.000 min/mês; 60 rodadas/dia ≈ 1.800 min/mês.
+    # minutos "quebrados" (7, 22, 37, 52) para fugir do pico de :00 do GitHub
+    - cron: "7,22,37,52 11-23,0-1 * * *"
+  workflow_dispatch:
+    inputs:
+      simulacao:
+        description: "Só simular (não posta)"
+        type: boolean
+        default: true
+
+concurrency:
+  group: radar
+  cancel-in-progress: false
+
+jobs:
+  radar:
+    # Trava: as rodadas automáticas só rodam com a variável RADAR_ATIVO = true
+    # (Settings → Secrets and variables → Actions → Variables). Rodar à mão sempre pode.
+    if: vars.RADAR_ATIVO == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # lembra quais alertas já foram enviados, para não avisar duas vezes
+      - uses: actions/cache/restore@v4
+        with:
+          path: alerts_seen.json
+          key: alerts-${{ github.run_id }}
+          restore-keys: alerts-
+      - name: Rodar o radar
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          SOURCES: ${{ secrets.SOURCES }}
+          ALERT_CHAT_ID: ${{ secrets.ALERT_CHAT_ID }}
+          ALERTS: ${{ secrets.ALERTS }}
+        run: |
+          if [ "${{ inputs.simulacao }}" = "true" ]; then
+            python radar.py --dry-run --ignore-hours --lookback 720 --all
+          else
+            python radar.py
+          fi
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: alerts_seen.json
+          key: alerts-${{ github.run_id }}
